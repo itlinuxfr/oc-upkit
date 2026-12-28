@@ -61,6 +61,7 @@ var Catalog = []RuleInfo{
 	{"co.version-mismatch", "clusteroperators", report.Warn, "operator version differs from the cluster version"},
 
 	{"olm.csv-failed", "olm", report.Crit, "CSV in phase Failed"},
+	{"olm.max-ocp-version", "olm", report.Crit, "operator declaring a maximum OpenShift version below --target-version"},
 	{"olm.csv-not-succeeded", "olm", report.Warn, "CSV in a phase other than Succeeded"},
 	{"olm.sub-resolution-failed", "olm", report.Crit, "Subscription ResolutionFailed"},
 	{"olm.sub-installplan-failed", "olm", report.Crit, "Subscription InstallPlanFailed"},

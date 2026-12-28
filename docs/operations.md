@@ -22,7 +22,9 @@ oc upkit --config upkit.yaml --target-version 4.18.24
   100 %, operators not compatible with the target version.
 - The `clusterversion` check tells you whether the target version is a
   recommended or a **conditional** update, and lists the known risks.
-- The `olm` check lists operators with a pending manual InstallPlan. Check
+- The `olm` check lists operators with a pending manual InstallPlan. With
+  `--target-version`, it also reports the operators whose declared
+  `olm.maxOpenShiftVersion` is below the target. Check
   their compatibility with the target version in the Red Hat *Operator Update
   Information Checker*.
 

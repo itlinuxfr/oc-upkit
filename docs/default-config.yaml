@@ -81,6 +81,7 @@ severities:
   co.version-mismatch:        warn  # operator version differs from the cluster version
   # olm
   olm.csv-failed:             crit  # CSV in phase Failed
+  olm.max-ocp-version:        crit  # operator declaring a maximum OpenShift version below --target-version
   olm.csv-not-succeeded:      warn  # CSV in a phase other than Succeeded
   olm.sub-resolution-failed:  crit  # Subscription ResolutionFailed
   olm.sub-installplan-failed: crit  # Subscription InstallPlanFailed

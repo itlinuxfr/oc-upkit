@@ -69,6 +69,7 @@ configuration file, and scoped out with `exclusions`. See [configuration.md](con
 | `nodes.pressure` | nodes | warn | Memory/Disk/PID pressure |
 | `nodes.pod-capacity` | nodes | warn | pod capacity usage above the threshold |
 | `olm.csv-failed` | olm | crit | CSV in phase Failed |
+| `olm.max-ocp-version` | olm | crit | operator declaring a maximum OpenShift version below --target-version |
 | `olm.csv-not-succeeded` | olm | warn | CSV in a phase other than Succeeded |
 | `olm.sub-resolution-failed` | olm | crit | Subscription ResolutionFailed |
 | `olm.sub-installplan-failed` | olm | crit | Subscription InstallPlanFailed |

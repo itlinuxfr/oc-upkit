@@ -48,7 +48,7 @@ Summary
   - running Jobs and quotas;
   - pending CSRs;
   - HostedClusters / NodePools seen from a HyperShift hub.
-- **Configurable rules.** Each of the 84 built-in rules has a stable ID. You
+- **Configurable rules.** Each of the 85 built-in rules has a stable ID. You
   can change its severity (`crit`, `warn`, `info`, `off`) and exclude
   namespaces or objects in a YAML file. You can also add your **own rules in
   CEL**, the expression language of ValidatingAdmissionPolicies.
@@ -160,7 +160,7 @@ Full reference: [docs/cli](docs/cli/oc_upkit.md).
 | `silences` | Active silences with their **UUID**, author, end and remaining time; warns when a silence mutes everything |
 | `etcd` | Members, **leader**, health and latency, version, database size, **fragmentation**, raft index, restarts, alarms |
 | `clusteroperators` | Available / Degraded / Progressing / Upgradeable, version different from the cluster version |
-| `olm` | CSVs, Subscriptions (manual InstallPlan pending, ResolutionFailed…), CatalogSources |
+| `olm` | CSVs, Subscriptions (manual InstallPlan pending, ResolutionFailed…), CatalogSources; with `--target-version`, operators whose `olm.maxOpenShiftVersion` is below it |
 | `hostedclusters` | **HyperShift hub**: global status per HostedCluster (control plane conditions, hosted etcd and API server, control plane pods, NodePools, ACM registration) |
 | `mcp` | Paused / updating / degraded pools; nodes outside any pool or in several custom pools; machine-config-daemon state |
 | `pdb` | PDBs violated or allowing 0 disruptions (they will block drains) |
