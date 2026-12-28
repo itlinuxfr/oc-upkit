@@ -6,10 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Added
 - `olm` check: with `--target-version`, operators whose declared
   `olm.maxOpenShiftVersion` is below the target minor release are reported
   (rule `olm.max-ocp-version`, critical).
+
+### Changed
+- Building from source now requires Go 1.27.
+- Kubernetes libraries updated to 0.38.
+- Help and CLI reference show boolean flags as `--flag[=true|false]` (pflag
+  1.1.0).
 
 ## [0.5.0] - 2026-10-21
 
