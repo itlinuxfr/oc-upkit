@@ -254,9 +254,9 @@ func PlanDrain(ctx context.Context, env *Env, o *Options, do DrainOptions) *Drai
 			cpu.Add(c)
 			mem.Add(m)
 		}
-		freeCPU := n.Status.Allocatable.Cpu().DeepCopy()
+		freeCPU := *n.Status.Allocatable.Cpu()
 		freeCPU.Sub(cpu)
-		freeMem := n.Status.Allocatable.Memory().DeepCopy()
+		freeMem := *n.Status.Allocatable.Memory()
 		freeMem.Sub(mem)
 		slots := int64(0)
 		if ap := n.Status.Allocatable.Pods(); ap != nil {

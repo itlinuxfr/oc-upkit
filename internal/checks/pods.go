@@ -157,7 +157,7 @@ func CheckPods(ctx context.Context, env *Env, o *Options) *report.Section {
 			if p.Status.Message != "" {
 				detail += " — " + oneLine(p.Status.Message, 80)
 			}
-		case p.Status.Phase == corev1.PodUnknown:
+		case p.Status.Phase == corev1.PodUnknown: //nolint:staticcheck // deprecated, still handled for older clusters
 			rule, detail = "pods.unknown", "unknown state (node unreachable?)"
 		case st.BadWaiting != "":
 			rule, detail = "pods.waiting-error", st.BadWaiting
