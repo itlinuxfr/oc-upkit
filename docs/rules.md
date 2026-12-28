@@ -56,6 +56,11 @@ configuration file, and scoped out with `exclusions`. See [configuration.md](con
 | `hcp.np-version-skew` | hostedclusters | warn | NodePool version differs from the control plane |
 | `jobs.running` | jobs | info | running Job |
 | `jobs.long-running` | jobs | warn | Job running longer than the threshold |
+| `managedclusters.not-accepted` | managedclusters | warn | ManagedCluster not accepted by the hub |
+| `managedclusters.not-joined` | managedclusters | warn | ManagedCluster not joined |
+| `managedclusters.unavailable` | managedclusters | warn | ManagedCluster not Available |
+| `managedclusters.addon-degraded` | managedclusters | warn | ManagedClusterAddOn Degraded=True |
+| `managedclusters.addon-unavailable` | managedclusters | warn | ManagedClusterAddOn not Available |
 | `mcp.degraded` | mcp | crit | pool degraded |
 | `mcp.updating` | mcp | warn | pool update in progress |
 | `mcp.paused` | mcp | warn | pool paused |

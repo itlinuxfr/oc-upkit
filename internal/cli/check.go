@@ -6,6 +6,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -215,6 +216,10 @@ func runCheck(cmd *cobra.Command, g *globals, co *checkOptions) error {
 // runChecks runs the checks concurrently and returns their sections in the
 // order of the list.
 func runChecks(ctx context.Context, env *checks.Env, o *checks.Options, selected []checks.Check) []*report.Section {
+	// Some checks avoid repeating what another check of the same run reports.
+	run := *o
+	run.HostedClustersChecked = slices.ContainsFunc(selected, func(c checks.Check) bool { return c.Name == "hostedclusters" })
+	o = &run
 	results := make([]*report.Section, len(selected))
 	var wg sync.WaitGroup
 	for i, c := range selected {

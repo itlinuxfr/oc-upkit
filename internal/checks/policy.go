@@ -121,6 +121,11 @@ var Catalog = []RuleInfo{
 	{"hcp.np-updating", "hostedclusters", report.Warn, "NodePool UpdatingVersion/UpdatingConfig"},
 	{"hcp.np-replicas", "hostedclusters", report.Warn, "NodePool current replicas differ from desired"},
 	{"hcp.np-version-skew", "hostedclusters", report.Warn, "NodePool version differs from the control plane"},
+	{"managedclusters.not-accepted", "managedclusters", report.Warn, "ManagedCluster not accepted by the hub"},
+	{"managedclusters.not-joined", "managedclusters", report.Warn, "ManagedCluster not joined"},
+	{"managedclusters.unavailable", "managedclusters", report.Warn, "ManagedCluster not Available"},
+	{"managedclusters.addon-degraded", "managedclusters", report.Warn, "ManagedClusterAddOn Degraded=True"},
+	{"managedclusters.addon-unavailable", "managedclusters", report.Warn, "ManagedClusterAddOn not Available"},
 }
 
 var catalogIndex = func() map[string]RuleInfo {
