@@ -60,7 +60,7 @@ make plugin-install   # ~/.local/bin/oc-upkit and kubectl-upkit
 make cross            # dist/ for every platform
 ```
 
-It requires Go 1.24 or later. Behind a corporate proxy, point `GOPROXY` to your
+It requires Go 1.27 or later. Behind a corporate proxy, point `GOPROXY` to your
 internal Go module proxy.
 
 ## Shell completion
