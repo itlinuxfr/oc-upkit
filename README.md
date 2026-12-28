@@ -199,7 +199,7 @@ customRules:            # your own rules, in CEL
   - id: org.olm-manual-approval
     apiVersion: operators.coreos.com/v1alpha1
     resource: subscriptions
-    expr: 'object.spec.installPlanApproval == "Manual"'
+    expr: 'has(object.spec.installPlanApproval) && object.spec.installPlanApproval == "Manual"'
     messageExpression: '"Subscription " + object.spec.name + " uses Automatic approval"'
 ```
 
