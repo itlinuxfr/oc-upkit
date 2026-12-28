@@ -128,6 +128,7 @@ func All() []Check {
 		{"olm", "OLM operators: CSVs, Subscriptions, CatalogSources", CheckOLM},
 		{"hostedclusters", "HyperShift hub: HostedClusters, NodePools, global status", CheckHostedClusters},
 		{"managedclusters", "ACM / MCE hub: ManagedClusters and their add-ons", CheckManagedClusters},
+		{"virtualmachines", "KubeVirt VMs: drain blockers and failed migrations", CheckVirtualMachines},
 		{"mcp", "MachineConfigPools: paused, updating, nodes outside any pool", CheckMCP},
 		{"pdb", "PodDisruptionBudgets violated or blocking drains", CheckPDB},
 		{"nodes", "Nodes: status, pods per node / zone / role / label", CheckNodes},
@@ -154,6 +155,9 @@ var (
 	gvrNodePool            = schema.GroupVersionResource{Group: "hypershift.openshift.io", Version: "v1beta1", Resource: "nodepools"}
 	gvrManagedCluster      = schema.GroupVersionResource{Group: "cluster.open-cluster-management.io", Version: "v1", Resource: "managedclusters"}
 	gvrManagedClusterAddOn = schema.GroupVersionResource{Group: "addon.open-cluster-management.io", Version: "v1alpha1", Resource: "managedclusteraddons"}
+	gvrKubeVirt            = schema.GroupVersionResource{Group: "kubevirt.io", Version: "v1", Resource: "kubevirts"}
+	gvrVMI                 = schema.GroupVersionResource{Group: "kubevirt.io", Version: "v1", Resource: "virtualmachineinstances"}
+	gvrVMIMigration        = schema.GroupVersionResource{Group: "kubevirt.io", Version: "v1", Resource: "virtualmachineinstancemigrations"}
 	gvrClusterQuota        = schema.GroupVersionResource{Group: "quota.openshift.io", Version: "v1", Resource: "clusterresourcequotas"}
 	gvrConsoleNotif        = schema.GroupVersionResource{Group: "console.openshift.io", Version: "v1", Resource: "consolenotifications"}
 )

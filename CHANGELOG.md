@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 - `managedclusters` check for ACM / MCE hubs: ManagedClusters not accepted,
   not joined or not available, and add-ons unavailable or degraded (rules
   `managedclusters.*`, warnings).
+- `virtualmachines` check for KubeVirt: VMs not live-migratable that block a
+  node drain (critical) or are stopped by it, and failed or stuck migrations.
 
 ## [0.6.0] - 2026-12-28
 

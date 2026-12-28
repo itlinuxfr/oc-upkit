@@ -36,7 +36,7 @@ Summary
 
 ## Features
 
-- **16 pre-upgrade checks**, all read-only:
+- **17 pre-upgrade checks**, all read-only:
   - ClusterVersion and update graph (validates `--target-version`);
   - firing alerts and active silences;
   - etcd: leader, health, fragmentation;
@@ -48,8 +48,9 @@ Summary
   - running Jobs and quotas;
   - pending CSRs;
   - HostedClusters / NodePools seen from a HyperShift hub;
-  - ManagedClusters and add-ons seen from an ACM / MCE hub.
-- **Configurable rules.** Each of the 90 built-in rules has a stable ID. You
+  - ManagedClusters and add-ons seen from an ACM / MCE hub;
+  - KubeVirt VMs that would block a drain or be stopped by it.
+- **Configurable rules.** Each of the 95 built-in rules has a stable ID. You
   can change its severity (`crit`, `warn`, `info`, `off`) and exclude
   namespaces or objects in a YAML file. You can also add your **own rules in
   CEL**, the expression language of ValidatingAdmissionPolicies.
@@ -164,6 +165,7 @@ Full reference: [docs/cli](docs/cli/oc_upkit.md).
 | `olm` | CSVs, Subscriptions (manual InstallPlan pending, ResolutionFailed…), CatalogSources; with `--target-version`, operators whose `olm.maxOpenShiftVersion` is below it |
 | `hostedclusters` | **HyperShift hub**: global status per HostedCluster (control plane conditions, hosted etcd and API server, control plane pods, NodePools, ACM registration) |
 | `managedclusters` | **ACM / MCE hub**: ManagedClusters not accepted, joined or available; add-ons unavailable or degraded |
+| `virtualmachines` | **KubeVirt**: running VMs that block a drain or are stopped by it, failed or stuck migrations |
 | `mcp` | Paused / updating / degraded pools; nodes outside any pool or in several custom pools; machine-config-daemon state |
 | `pdb` | PDBs violated or allowing 0 disruptions (they will block drains) |
 | `nodes` | Status, pressure, pods per node / zone / role / **custom label**, CPU and memory requests, kubelet versions |
@@ -310,7 +312,7 @@ the same room. The drain then uses the eviction API, which honors PDBs.
 ## Permissions
 
 - The read-only checks need list/get access to nodes, pods, PDBs, CSRs,
-  quotas, jobs and the OpenShift config, MCO, OLM, HyperShift and ACM / MCE APIs.
+  quotas, jobs and the OpenShift config, MCO, OLM, HyperShift, ACM / MCE and KubeVirt APIs.
 - `alerts`, `silences`, `etcd` and `defrag` need `pods/exec` in
   `openshift-monitoring` and `openshift-etcd`.
 - The operations also need to patch nodes, create `pods/eviction`, and manage
