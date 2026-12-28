@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/google/cel-go v0.23.2
 	github.com/spf13/cobra v1.9.1
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	golang.org/x/term v0.49.0
 	k8s.io/api v0.38.0
 	k8s.io/apimachinery v0.38.0
