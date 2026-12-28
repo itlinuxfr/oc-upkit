@@ -29,3 +29,26 @@ body:
       description: e.g. OpenShift 4.17.30, HighlyAvailable / hosted control plane / hub
     validations:
       required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Of the machine running oc-upkit, e.g. RHEL 9, macOS 15, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: invocation
+    attributes:
+      label: How did you run it?
+      description: Exit codes can differ between the two on Windows.
+      options:
+        - As a plugin (oc upkit or kubectl upkit)
+        - Directly (oc-upkit)
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration file or CEL rule
+      description: Optional. Remove internal names, tokens and IPs first.
+      render: yaml
