@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `olm` check: with `--target-version`, operators whose declared
+  `olm.maxOpenShiftVersion` is below the target minor release are reported
+  (rule `olm.max-ocp-version`, critical).
+
 ## [0.5.0] - 2026-10-21
 
 ### Added

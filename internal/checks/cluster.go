@@ -217,12 +217,18 @@ func CheckOLM(ctx context.Context, env *Env, o *Options) *report.Section {
 	}
 	r := newRuler(s, o)
 	tCSV := s.NewTable("ClusterServiceVersions", "Namespace", "CSV", "Phase", "Reason", "Message")
-	var nCSV, badCSV, badSub int
+	tMax := s.NewTable("Operators blocking the target version", "Namespace", "CSV", "Max OpenShift version", "Target")
+	var nCSV, badCSV, badSub, blocking int
 	for _, c := range csvs.Items {
 		if _, copied := c.GetLabels()["olm.copiedFrom"]; copied {
 			continue // global operators are copied into every namespace
 		}
 		nCSV++
+		if limit := maxOpenShiftVersion(c.GetAnnotations()); limit != "" && o.TargetVersion != "" && minorAbove(o.TargetVersion, limit) {
+			if _, kept := r.row(tMax, "olm.max-ocp-version", c.GetNamespace(), c.GetName(), c.GetNamespace(), c.GetName(), limit, o.TargetVersion); kept {
+				blocking++
+			}
+		}
 		phase, _, _ := unstructured.NestedString(c.Object, "status", "phase")
 		reason, _, _ := unstructured.NestedString(c.Object, "status", "reason")
 		msg, _, _ := unstructured.NestedString(c.Object, "status", "message")
@@ -246,6 +252,7 @@ func CheckOLM(ctx context.Context, env *Env, o *Options) *report.Section {
 		}
 	}
 	tCSV.Limit(o.MaxRows)
+	tMax.Limit(o.MaxRows)
 
 	tSub := s.NewTable("Subscriptions", "Namespace", "Package", "Channel", "Approval", "State", "Installed", "Problem")
 	if subs, err := env.Dyn.Resource(gvrSubscription).Namespace("").List(ctx, metaList); err == nil {
@@ -305,6 +312,9 @@ func CheckOLM(ctx context.Context, env *Env, o *Options) *report.Section {
 	}
 
 	s.Summary = fmt.Sprintf("%d CSV(s) (%d unhealthy), %d Subscription(s) need attention", nCSV, badCSV, badSub)
+	if blocking > 0 {
+		s.Summary += fmt.Sprintf(", %d operator(s) blocking %s", blocking, o.TargetVersion)
+	}
 	s.Add(report.Info, "Check each operator's compatibility with the target version (Red Hat Operator Update Information Checker)")
 	r.done()
 	return s
