@@ -97,3 +97,8 @@ configuration file, and scoped out with `exclusions`. See [configuration.md](con
 | `quotas.full` | quotas | warn | quota exhausted (100 %) |
 | `silences.active` | silences | info | active Alertmanager silence |
 | `silences.match-all` | silences | warn | silence muting every alert |
+| `virtualmachines.blocks-drain` | virtualmachines | crit | VM not live-migratable with eviction strategy LiveMigrate: blocks the drain |
+| `virtualmachines.stopped-on-drain` | virtualmachines | warn | VM stopped when its node is drained |
+| `virtualmachines.external-eviction` | virtualmachines | warn | VM not live-migratable, eviction left to an external controller |
+| `virtualmachines.migration-failed` | virtualmachines | warn | latest migration of a VM failed |
+| `virtualmachines.migration-stuck` | virtualmachines | warn | VM migration unfinished after 15 minutes |

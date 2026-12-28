@@ -147,6 +147,12 @@ severities:
   managedclusters.unavailable:       warn  # ManagedCluster not Available
   managedclusters.addon-degraded:    warn  # ManagedClusterAddOn Degraded=True
   managedclusters.addon-unavailable: warn  # ManagedClusterAddOn not Available
+  # virtualmachines
+  virtualmachines.blocks-drain:      crit  # VM not live-migratable with eviction strategy LiveMigrate: blocks the drain
+  virtualmachines.stopped-on-drain:  warn  # VM stopped when its node is drained
+  virtualmachines.external-eviction: warn  # VM not live-migratable, eviction left to an external controller
+  virtualmachines.migration-failed:  warn  # latest migration of a VM failed
+  virtualmachines.migration-stuck:   warn  # VM migration unfinished after 15 minutes
 
 # ---------------------------------------------------------------------------
 # exclusions: ignore some objects for a rule (globs).

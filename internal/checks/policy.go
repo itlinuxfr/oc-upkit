@@ -126,6 +126,11 @@ var Catalog = []RuleInfo{
 	{"managedclusters.unavailable", "managedclusters", report.Warn, "ManagedCluster not Available"},
 	{"managedclusters.addon-degraded", "managedclusters", report.Warn, "ManagedClusterAddOn Degraded=True"},
 	{"managedclusters.addon-unavailable", "managedclusters", report.Warn, "ManagedClusterAddOn not Available"},
+	{"virtualmachines.blocks-drain", "virtualmachines", report.Crit, "VM not live-migratable with eviction strategy LiveMigrate: blocks the drain"},
+	{"virtualmachines.stopped-on-drain", "virtualmachines", report.Warn, "VM stopped when its node is drained"},
+	{"virtualmachines.external-eviction", "virtualmachines", report.Warn, "VM not live-migratable, eviction left to an external controller"},
+	{"virtualmachines.migration-failed", "virtualmachines", report.Warn, "latest migration of a VM failed"},
+	{"virtualmachines.migration-stuck", "virtualmachines", report.Warn, "VM migration unfinished after 15 minutes"},
 }
 
 var catalogIndex = func() map[string]RuleInfo {
