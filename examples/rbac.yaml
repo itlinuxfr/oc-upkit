@@ -51,6 +51,9 @@ rules:
   - apiGroups: [cluster.open-cluster-management.io]
     resources: [managedclusters]
     verbs: [get, list]
+  - apiGroups: [addon.open-cluster-management.io]
+    resources: [managedclusteraddons]
+    verbs: [get, list]
   - apiGroups: [console.openshift.io]
     resources: [consolenotifications]
     verbs: [get, list]
@@ -78,11 +81,12 @@ metadata:
 rules:
   - apiGroups: ["", policy, batch, certificates.k8s.io, config.openshift.io, operator.openshift.io,
                 machineconfiguration.openshift.io, operators.coreos.com, quota.openshift.io,
-                hypershift.openshift.io, cluster.open-cluster-management.io]
+                hypershift.openshift.io, cluster.open-cluster-management.io,
+                addon.open-cluster-management.io]
     resources: [nodes, pods, resourcequotas, persistentvolumeclaims, poddisruptionbudgets, jobs, cronjobs,
                 certificatesigningrequests, clusterversions, clusteroperators, infrastructures, etcds,
                 machineconfigpools, clusterserviceversions, subscriptions, catalogsources,
-                clusterresourcequotas, hostedclusters, nodepools, managedclusters]
+                clusterresourcequotas, hostedclusters, nodepools, managedclusters, managedclusteraddons]
     verbs: [get, list]
 ---
 apiVersion: rbac.authorization.k8s.io/v1

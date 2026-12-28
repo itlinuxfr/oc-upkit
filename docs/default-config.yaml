@@ -43,104 +43,110 @@ settings:
 # ---------------------------------------------------------------------------
 severities:
   # clusterversion
-  cv.failing:                 crit  # ClusterVersion Failing=True
-  cv.unavailable:             crit  # ClusterVersion Available=False
-  cv.progressing:             warn  # an update is already in progress
-  cv.not-upgradeable:         warn  # Upgradeable=False (minor updates blocked)
-  cv.updates-not-retrieved:   warn  # the update service cannot be reached
-  cv.release-not-accepted:    crit  # ReleaseAccepted=False
-  cv.history-partial:         warn  # the last update did not complete
-  cv.overrides:               warn  # unmanaged spec.overrides are set
-  cv.target-conditional:      warn  # the target version is a conditional update
-  cv.target-unknown:          crit  # the target version is not in the update graph
-  cv.minor-blocked:           crit  # minor update requested while Upgradeable=False
+  cv.failing:                        crit  # ClusterVersion Failing=True
+  cv.unavailable:                    crit  # ClusterVersion Available=False
+  cv.progressing:                    warn  # an update is already in progress
+  cv.not-upgradeable:                warn  # Upgradeable=False (minor updates blocked)
+  cv.updates-not-retrieved:          warn  # the update service cannot be reached
+  cv.release-not-accepted:           crit  # ReleaseAccepted=False
+  cv.history-partial:                warn  # the last update did not complete
+  cv.overrides:                      warn  # unmanaged spec.overrides are set
+  cv.target-conditional:             warn  # the target version is a conditional update
+  cv.target-unknown:                 crit  # the target version is not in the update graph
+  cv.minor-blocked:                  crit  # minor update requested while Upgradeable=False
   # alerts
-  alerts.critical:            crit  # firing alert with severity critical
-  alerts.warning:             warn  # firing alert with severity warning
-  alerts.other:               info  # firing alert with another severity
-  alerts.suppressed:          info  # silenced or inhibited alert
+  alerts.critical:                   crit  # firing alert with severity critical
+  alerts.warning:                    warn  # firing alert with severity warning
+  alerts.other:                      info  # firing alert with another severity
+  alerts.suppressed:                 info  # silenced or inhibited alert
   # silences
-  silences.active:            info  # active Alertmanager silence
-  silences.match-all:         warn  # silence muting every alert
+  silences.active:                   info  # active Alertmanager silence
+  silences.match-all:                warn  # silence muting every alert
   # etcd
-  etcd.members-degraded:      crit  # etcd operator EtcdMembersDegraded=True
-  etcd.member-unhealthy:      crit  # etcd member unhealthy or unreachable
-  etcd.pod-missing:           warn  # etcd member without an etcd pod
-  etcd.pod-not-ready:         crit  # etcd pod not Ready
-  etcd.no-leader:             crit  # no etcd leader
-  etcd.member-count:          warn  # number of members differs from the expected count
-  etcd.version-mismatch:      warn  # etcd members run different versions
-  etcd.alarm:                 crit  # active etcd alarm (NOSPACE…)
-  etcd.fragmentation:         warn  # fragmentation above the threshold
-  etcd.db-size:               warn  # database size above the threshold
+  etcd.members-degraded:             crit  # etcd operator EtcdMembersDegraded=True
+  etcd.member-unhealthy:             crit  # etcd member unhealthy or unreachable
+  etcd.pod-missing:                  warn  # etcd member without an etcd pod
+  etcd.pod-not-ready:                crit  # etcd pod not Ready
+  etcd.no-leader:                    crit  # no etcd leader
+  etcd.member-count:                 warn  # number of members differs from the expected count
+  etcd.version-mismatch:             warn  # etcd members run different versions
+  etcd.alarm:                        crit  # active etcd alarm (NOSPACE…)
+  etcd.fragmentation:                warn  # fragmentation above the threshold
+  etcd.db-size:                      warn  # database size above the threshold
   # clusteroperators
-  co.unavailable:             crit  # ClusterOperator Available=False
-  co.degraded:                crit  # ClusterOperator Degraded=True
-  co.progressing:             warn  # ClusterOperator Progressing=True
-  co.not-upgradeable:         warn  # ClusterOperator Upgradeable=False
-  co.version-mismatch:        warn  # operator version differs from the cluster version
+  co.unavailable:                    crit  # ClusterOperator Available=False
+  co.degraded:                       crit  # ClusterOperator Degraded=True
+  co.progressing:                    warn  # ClusterOperator Progressing=True
+  co.not-upgradeable:                warn  # ClusterOperator Upgradeable=False
+  co.version-mismatch:               warn  # operator version differs from the cluster version
   # olm
-  olm.csv-failed:             crit  # CSV in phase Failed
-  olm.max-ocp-version:        crit  # operator declaring a maximum OpenShift version below --target-version
-  olm.csv-not-succeeded:      warn  # CSV in a phase other than Succeeded
-  olm.sub-resolution-failed:  crit  # Subscription ResolutionFailed
-  olm.sub-installplan-failed: crit  # Subscription InstallPlanFailed
-  olm.sub-catalog-unhealthy:  warn  # Subscription with unhealthy CatalogSources
-  olm.sub-manual-pending:     warn  # InstallPlan waiting for manual approval
-  olm.sub-upgrade-pending:    warn  # operator update pending
-  olm.sub-no-state:           warn  # Subscription without state
-  olm.catalog-not-ready:      warn  # CatalogSource not READY
+  olm.csv-failed:                    crit  # CSV in phase Failed
+  olm.max-ocp-version:               crit  # operator declaring a maximum OpenShift version below --target-version
+  olm.csv-not-succeeded:             warn  # CSV in a phase other than Succeeded
+  olm.sub-resolution-failed:         crit  # Subscription ResolutionFailed
+  olm.sub-installplan-failed:        crit  # Subscription InstallPlanFailed
+  olm.sub-catalog-unhealthy:         warn  # Subscription with unhealthy CatalogSources
+  olm.sub-manual-pending:            warn  # InstallPlan waiting for manual approval
+  olm.sub-upgrade-pending:           warn  # operator update pending
+  olm.sub-no-state:                  warn  # Subscription without state
+  olm.catalog-not-ready:             warn  # CatalogSource not READY
   # mcp
-  mcp.degraded:               crit  # pool degraded
-  mcp.updating:               warn  # pool update in progress
-  mcp.paused:                 warn  # pool paused
-  mcp.node-orphan:            warn  # node outside any pool
-  mcp.node-multi-pool:        warn  # node in several custom pools
-  mcp.node-degraded:          crit  # machine-config-daemon Degraded on the node
-  mcp.node-working:           warn  # machine-config-daemon Working on the node
-  mcp.node-config-mismatch:   warn  # currentConfig differs from desiredConfig
+  mcp.degraded:                      crit  # pool degraded
+  mcp.updating:                      warn  # pool update in progress
+  mcp.paused:                        warn  # pool paused
+  mcp.node-orphan:                   warn  # node outside any pool
+  mcp.node-multi-pool:               warn  # node in several custom pools
+  mcp.node-degraded:                 crit  # machine-config-daemon Degraded on the node
+  mcp.node-working:                  warn  # machine-config-daemon Working on the node
+  mcp.node-config-mismatch:          warn  # currentConfig differs from desiredConfig
   # pdb
-  pdb.violated:               warn  # PDB violated (healthy < desired)
-  pdb.blocking:               warn  # PDB allowing 0 disruptions: will block drains
-  pdb.empty:                  info  # PDB selecting no pod
+  pdb.violated:                      warn  # PDB violated (healthy < desired)
+  pdb.blocking:                      warn  # PDB allowing 0 disruptions: will block drains
+  pdb.empty:                         info  # PDB selecting no pod
   # nodes
-  nodes.not-ready:            crit  # node NotReady
-  nodes.cordoned:             warn  # node SchedulingDisabled
-  nodes.pressure:             warn  # Memory/Disk/PID pressure
-  nodes.pod-capacity:         warn  # pod capacity usage above the threshold
+  nodes.not-ready:                   crit  # node NotReady
+  nodes.cordoned:                    warn  # node SchedulingDisabled
+  nodes.pressure:                    warn  # Memory/Disk/PID pressure
+  nodes.pod-capacity:                warn  # pod capacity usage above the threshold
   # pods
-  pods.not-ready:             warn  # Running pod with containers not ready (0/1…)
-  pods.waiting-error:         warn  # CrashLoopBackOff, ImagePullBackOff, CreateContainerConfigError…
-  pods.pending:               warn  # pod Pending longer than the threshold
-  pods.terminating:           warn  # pod stuck in Terminating
-  pods.unknown:               warn  # pod in phase Unknown
-  pods.failed:                info  # pod in phase Failed (Evicted, Error…)
-  pods.restarts:              info  # high restart count
+  pods.not-ready:                    warn  # Running pod with containers not ready (0/1…)
+  pods.waiting-error:                warn  # CrashLoopBackOff, ImagePullBackOff, CreateContainerConfigError…
+  pods.pending:                      warn  # pod Pending longer than the threshold
+  pods.terminating:                  warn  # pod stuck in Terminating
+  pods.unknown:                      warn  # pod in phase Unknown
+  pods.failed:                       info  # pod in phase Failed (Evicted, Error…)
+  pods.restarts:                     info  # high restart count
   # jobs
-  jobs.running:               info  # running Job
-  jobs.long-running:          warn  # Job running longer than the threshold
+  jobs.running:                      info  # running Job
+  jobs.long-running:                 warn  # Job running longer than the threshold
   # quotas
-  quotas.high:                warn  # quota usage above the threshold on at least one resource
-  quotas.full:                warn  # quota exhausted (100 %)
+  quotas.high:                       warn  # quota usage above the threshold on at least one resource
+  quotas.full:                       warn  # quota exhausted (100 %)
   # csr
-  csr.pending:                warn  # CSR waiting for approval
+  csr.pending:                       warn  # CSR waiting for approval
   # hostedclusters
-  hcp.unavailable:            crit  # HostedCluster Available≠True
-  hcp.degraded:               crit  # HostedCluster Degraded=True
-  hcp.etcd-unavailable:       crit  # EtcdAvailable=False
-  hcp.kas-unavailable:        crit  # KubeAPIServerAvailable=False
-  hcp.cv-failing:             crit  # ClusterVersionSucceeding=False
-  hcp.invalid-release:        crit  # ValidReleaseImage=False
-  hcp.progressing:            warn  # HostedCluster update in progress
-  hcp.not-upgradeable:        warn  # ClusterVersionUpgradeable=False
-  hcp.reconciliation-paused:  warn  # reconciliation paused (pausedUntil)
-  hcp.cp-pods:                warn  # hosted control plane pods not ready
-  hcp.acm-unavailable:        warn  # ACM ManagedCluster not Available
-  hcp.np-not-ready:           crit  # NodePool Ready=False
-  hcp.np-unhealthy-nodes:     crit  # NodePool AllNodesHealthy=False
-  hcp.np-updating:            warn  # NodePool UpdatingVersion/UpdatingConfig
-  hcp.np-replicas:            warn  # NodePool current replicas differ from desired
-  hcp.np-version-skew:        warn  # NodePool version differs from the control plane
+  hcp.unavailable:                   crit  # HostedCluster Available≠True
+  hcp.degraded:                      crit  # HostedCluster Degraded=True
+  hcp.etcd-unavailable:              crit  # EtcdAvailable=False
+  hcp.kas-unavailable:               crit  # KubeAPIServerAvailable=False
+  hcp.cv-failing:                    crit  # ClusterVersionSucceeding=False
+  hcp.invalid-release:               crit  # ValidReleaseImage=False
+  hcp.progressing:                   warn  # HostedCluster update in progress
+  hcp.not-upgradeable:               warn  # ClusterVersionUpgradeable=False
+  hcp.reconciliation-paused:         warn  # reconciliation paused (pausedUntil)
+  hcp.cp-pods:                       warn  # hosted control plane pods not ready
+  hcp.acm-unavailable:               warn  # ACM ManagedCluster not Available
+  hcp.np-not-ready:                  crit  # NodePool Ready=False
+  hcp.np-unhealthy-nodes:            crit  # NodePool AllNodesHealthy=False
+  hcp.np-updating:                   warn  # NodePool UpdatingVersion/UpdatingConfig
+  hcp.np-replicas:                   warn  # NodePool current replicas differ from desired
+  hcp.np-version-skew:               warn  # NodePool version differs from the control plane
+  # managedclusters
+  managedclusters.not-accepted:      warn  # ManagedCluster not accepted by the hub
+  managedclusters.not-joined:        warn  # ManagedCluster not joined
+  managedclusters.unavailable:       warn  # ManagedCluster not Available
+  managedclusters.addon-degraded:    warn  # ManagedClusterAddOn Degraded=True
+  managedclusters.addon-unavailable: warn  # ManagedClusterAddOn not Available
 
 # ---------------------------------------------------------------------------
 # exclusions: ignore some objects for a rule (globs).

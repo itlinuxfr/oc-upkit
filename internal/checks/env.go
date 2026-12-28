@@ -76,6 +76,9 @@ type Options struct {
 	// hosted control planes (hub)
 	HCPFilter []string // globs on "name" or "namespace/name"
 
+	// HostedClustersChecked is set when the hostedclusters check runs too.
+	HostedClustersChecked bool
+
 	// Policy holds severity overrides and exclusions; CustomRules the
 	// compiled CEL rules from the config file.
 	Policy      *Policy
@@ -124,6 +127,7 @@ func All() []Check {
 		{"clusteroperators", "ClusterOperators Available/Degraded/Progressing/Upgradeable", CheckClusterOperators},
 		{"olm", "OLM operators: CSVs, Subscriptions, CatalogSources", CheckOLM},
 		{"hostedclusters", "HyperShift hub: HostedClusters, NodePools, global status", CheckHostedClusters},
+		{"managedclusters", "ACM / MCE hub: ManagedClusters and their add-ons", CheckManagedClusters},
 		{"mcp", "MachineConfigPools: paused, updating, nodes outside any pool", CheckMCP},
 		{"pdb", "PodDisruptionBudgets violated or blocking drains", CheckPDB},
 		{"nodes", "Nodes: status, pods per node / zone / role / label", CheckNodes},
@@ -138,19 +142,20 @@ func All() []Check {
 // ------------------------------------------------------------------ GVRs
 
 var (
-	gvrClusterVersion  = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "clusterversions"}
-	gvrClusterOperator = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "clusteroperators"}
-	gvrInfrastructure  = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "infrastructures"}
-	gvrEtcdOperator    = schema.GroupVersionResource{Group: "operator.openshift.io", Version: "v1", Resource: "etcds"}
-	gvrMCP             = schema.GroupVersionResource{Group: "machineconfiguration.openshift.io", Version: "v1", Resource: "machineconfigpools"}
-	gvrCSV             = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "clusterserviceversions"}
-	gvrSubscription    = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "subscriptions"}
-	gvrCatalogSource   = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "catalogsources"}
-	gvrHostedCluster   = schema.GroupVersionResource{Group: "hypershift.openshift.io", Version: "v1beta1", Resource: "hostedclusters"}
-	gvrNodePool        = schema.GroupVersionResource{Group: "hypershift.openshift.io", Version: "v1beta1", Resource: "nodepools"}
-	gvrManagedCluster  = schema.GroupVersionResource{Group: "cluster.open-cluster-management.io", Version: "v1", Resource: "managedclusters"}
-	gvrClusterQuota    = schema.GroupVersionResource{Group: "quota.openshift.io", Version: "v1", Resource: "clusterresourcequotas"}
-	gvrConsoleNotif    = schema.GroupVersionResource{Group: "console.openshift.io", Version: "v1", Resource: "consolenotifications"}
+	gvrClusterVersion      = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "clusterversions"}
+	gvrClusterOperator     = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "clusteroperators"}
+	gvrInfrastructure      = schema.GroupVersionResource{Group: "config.openshift.io", Version: "v1", Resource: "infrastructures"}
+	gvrEtcdOperator        = schema.GroupVersionResource{Group: "operator.openshift.io", Version: "v1", Resource: "etcds"}
+	gvrMCP                 = schema.GroupVersionResource{Group: "machineconfiguration.openshift.io", Version: "v1", Resource: "machineconfigpools"}
+	gvrCSV                 = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "clusterserviceversions"}
+	gvrSubscription        = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "subscriptions"}
+	gvrCatalogSource       = schema.GroupVersionResource{Group: "operators.coreos.com", Version: "v1alpha1", Resource: "catalogsources"}
+	gvrHostedCluster       = schema.GroupVersionResource{Group: "hypershift.openshift.io", Version: "v1beta1", Resource: "hostedclusters"}
+	gvrNodePool            = schema.GroupVersionResource{Group: "hypershift.openshift.io", Version: "v1beta1", Resource: "nodepools"}
+	gvrManagedCluster      = schema.GroupVersionResource{Group: "cluster.open-cluster-management.io", Version: "v1", Resource: "managedclusters"}
+	gvrManagedClusterAddOn = schema.GroupVersionResource{Group: "addon.open-cluster-management.io", Version: "v1alpha1", Resource: "managedclusteraddons"}
+	gvrClusterQuota        = schema.GroupVersionResource{Group: "quota.openshift.io", Version: "v1", Resource: "clusterresourcequotas"}
+	gvrConsoleNotif        = schema.GroupVersionResource{Group: "console.openshift.io", Version: "v1", Resource: "consolenotifications"}
 )
 
 var (
