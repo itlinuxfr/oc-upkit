@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-10-21
+
 ### Added
 - Scenarios carry their own checks: a `customRules` section (same format as
   in the configuration file) adds CEL rules for the run, and a `check` step

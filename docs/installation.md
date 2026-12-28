@@ -11,7 +11,7 @@ Each [GitHub release](https://github.com/itlinuxfr/oc-upkit/releases) ships:
 The Linux binary has no dependency and runs on RHEL 8 and 9.
 
 ```bash
-VERSION=v0.3.0 OS=linux ARCH=amd64
+VERSION=v0.5.0 OS=linux ARCH=amd64
 BASE=https://github.com/itlinuxfr/oc-upkit/releases/download/${VERSION}
 curl -sSLO "${BASE}/oc-upkit_${VERSION#v}_${OS}_${ARCH}.tar.gz"
 curl -sSLO "${BASE}/checksums.txt"
