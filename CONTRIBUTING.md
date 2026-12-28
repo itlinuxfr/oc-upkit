@@ -4,7 +4,7 @@ Thanks for your interest! Issues and pull requests are welcome.
 
 ## Development setup
 
-You need Go 1.24 or later. A cluster is not required: the tests use fake
+You need Go 1.27 or later. A cluster is not required: the tests use fake
 clientsets and a fake pod executor.
 
 ```bash
