@@ -51,6 +51,10 @@ func TestVirtualMachines(t *testing.T) {
 	if s.Status != report.Crit {
 		t.Fatalf("status %v %+v", s.Status, s.Findings)
 	}
+	// The reason is given in full, outside the truncated table.
+	if !hasFinding(s, report.Crit, "[vms/pinned] not live-migratable: disk is not shared") {
+		t.Errorf("missing reason: %+v", s.Findings)
+	}
 	got := map[string]string{}
 	for _, tab := range s.Tables {
 		var names []string
