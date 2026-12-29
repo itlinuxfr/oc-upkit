@@ -83,7 +83,7 @@ Summary
 found in the `PATH` as `oc <name>`.
 
 ```bash
-VERSION=v0.6.0
+VERSION=v0.7.0
 OS=linux ARCH=amd64          # linux|darwin|windows, amd64|arm64
 curl -sSLO "https://github.com/itlinuxfr/oc-upkit/releases/download/${VERSION}/oc-upkit_${VERSION#v}_${OS}_${ARCH}.tar.gz"
 tar xzf "oc-upkit_${VERSION#v}_${OS}_${ARCH}.tar.gz" oc-upkit
