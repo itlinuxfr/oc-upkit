@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
 ### Added
 - `managedclusters` check for ACM / MCE hubs: ManagedClusters not accepted,
   not joined or not available, and add-ons unavailable or degraded (rules
