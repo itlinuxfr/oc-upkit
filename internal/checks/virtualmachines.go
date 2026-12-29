@@ -58,24 +58,28 @@ func CheckVirtualMachines(ctx context.Context, env *Env, o *Options) *report.Sec
 		node, _, _ := unstructured.NestedString(v.Object, "status", "nodeName")
 		c := conditions(v.Object)
 		migratable := isTrue(c, "LiveMigratable")
-		why := oneLine(c["LiveMigratable"].Message, 140)
+		why := oneLine(c["LiveMigratable"].Message, 400)
 
 		rule, effect := "", "live-migrated"
 		switch {
 		case strategy == "LiveMigrate" && !migratable:
-			rule, effect = "virtualmachines.blocks-drain", "BLOCKS the drain: "+orDash(why)
+			rule, effect = "virtualmachines.blocks-drain", "BLOCKS the drain"
 		case strategy == "External" && !migratable:
-			rule, effect = "virtualmachines.external-eviction", "waits for an external controller: "+orDash(why)
+			rule, effect = "virtualmachines.external-eviction", "waits for an external controller"
 		case strategy == "External":
 			effect = "left to an external controller"
 		case strategy == "" || strategy == "None":
 			rule, effect = "virtualmachines.stopped-on-drain", "VM stopped: no live migration on eviction"
 		case !migratable:
-			rule, effect = "virtualmachines.stopped-on-drain", "VM stopped: "+orDash(why)
+			rule, effect = "virtualmachines.stopped-on-drain", "VM stopped"
 		}
 		cells := []string{v.GetNamespace(), v.GetName(), orDash(node), orDash(strategy), orDash(c["LiveMigratable"].Status), effect}
 		if rule != "" {
-			if _, kept := r.row(tVM, rule, v.GetNamespace(), v.GetName(), cells...); kept {
+			if lvl, kept := r.row(tVM, rule, v.GetNamespace(), v.GetName(), cells...); kept {
+				// Table columns are truncated: give the whole reason here.
+				if !migratable {
+					s.AddRule(rule, lvl, fmt.Sprintf("[%s/%s] not live-migratable: %s", v.GetNamespace(), v.GetName(), orDash(why)))
+				}
 				if rule == "virtualmachines.blocks-drain" {
 					blocked++
 				} else {
